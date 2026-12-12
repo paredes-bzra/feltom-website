@@ -1,7 +1,7 @@
 #fc-root {
     position: fixed;
     right: 20px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     z-index: 1000;
     font-family: Inter, system-ui, Arial, sans-serif;
     font-size: 15px;
@@ -58,7 +58,7 @@
     width: 380px;
     max-width: calc(100vw - 24px);
     height: 560px;
-    max-height: calc(100vh - 40px);
+    max-height: calc(100vh - 104px);
     background: var(--bg, #fff);
     color: var(--ink, #111);
     border: 1px solid var(--line, #e2e2e4);
@@ -328,7 +328,7 @@
 @media (max-width: 520px) {
     #fc-root {
         right: 12px;
-        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     }
     #fc-root.open {
         right: 0;
