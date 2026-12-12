@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FELTOM – Malta. More than a language journey.</title>
+<link rel="icon" type="image/png" href="images/icons/feltom-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chatbot.css">
+<style>
+/* Logo-Grösse wird in style.css gesteuert */
+/* Align the 3-column feature row (.feats) and the audience row (.aud) on one shared grid */
+.wrap.feats, .wrap.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0;align-items:stretch}
+.wrap.feats>article, .wrap.aud>article{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:20px;align-items:start;margin:0;padding:0 32px;box-sizing:border-box}
+.wrap.feats>article{align-items:center}
+.wrap.feats>article:first-child, .wrap.aud>article:first-child{padding-left:0}
+.wrap.feats>article:last-child, .wrap.aud>article:last-child{padding-right:0}
+.wrap.feats>article+article, .wrap.aud>article+article{border-left:1px solid var(--line,#ececec)}
+.wrap.aud>article>.ico{justify-self:center;margin:0}
+.wrap.feats, .wrap.aud{padding-left:0!important;padding-right:0!important;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.wrap.feats>article, .wrap.aud>article{padding-left:32px!important;padding-right:32px!important;margin:0!important;gap:0 20px}
+.wrap.feats>article:first-child, .wrap.aud>article:first-child{padding-left:0!important}
+.wrap.feats>article:last-child, .wrap.aud>article:last-child{padding-right:0!important}
+.wrap.feats>article>.mic{margin:0!important;width:72px;height:72px;justify-self:start}
+.wrap.aud>article>.ico{width:34px;height:34px;justify-self:center}
+@media (max-width:860px){
+  .wrap.feats, .wrap.aud{grid-template-columns:1fr}
+  .wrap.feats>article, .wrap.aud>article{padding:16px 0;border-left:0!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cap" viewBox="0 0 34 34"><path d="M2 12 17 5l15 7-15 7z"/><path d="M8 16v7c0 2 4 4 9 4s9-2 9-4v-7"/></symbol>
+  <symbol id="users" viewBox="0 0 34 34"><circle cx="17" cy="11" r="5"/><circle cx="7" cy="14" r="3.5"/><circle cx="27" cy="14" r="3.5"/><path d="M8 28c0-5 4-8 9-8s9 3 9 8z"/></symbol>
+  <symbol id="hand" viewBox="0 0 34 34"><path d="M17 30S3.5 21.5 3.5 12.2A7.2 7.2 0 0 1 17 8.6a7.2 7.2 0 0 1 13.5 3.6C30.5 21.5 17 30 17 30z"/></symbol>
+  <symbol id="star" viewBox="0 0 34 34"><path d="M17 4l4 9 10 1-7.500 6.500L26 30l-9-5-9 5 2.500-9.500L3 14l10-1z"/></symbol>
+  <symbol id="book" viewBox="0 0 34 34"><path d="M3 7h11c2 0 3 1 3 3v18c0-2-1-3-3-3H3zM31 7H20c-2 0-3 1-3 3v18c0-2 1-3 3-3h11z"/></symbol>
+  <symbol id="lap" viewBox="0 0 34 34"><rect x="6" y="7" width="22" height="15" rx="1"/><path d="M2 27h30"/></symbol>
+  <symbol id="bars" viewBox="0 0 34 34"><path d="M5 28V18h5v10M14 28V10h5v18M23 28V4h5v24"/></symbol>
+  <symbol id="sun" viewBox="0 0 34 34"><circle cx="17" cy="17" r="6"/><path d="M17 3v4M17 27v4M3 17h4M27 17h4M7 7l3 3M24 24l3 3M27 7l-3 3M10 24l-3 3"/></symbol>
+  <symbol id="wave" viewBox="0 0 34 34"><path d="M2 10c4-4 6 4 10 0s6 4 10 0 6 4 10 0M2 18c4-4 6 4 10 0s6 4 10 0 6 4 10 0M2 26c4-4 6 4 10 0s6 4 10 0 6 4 10 0"/></symbol>
+  <symbol id="hall" viewBox="0 0 34 34"><path d="M17 3l14 8H3zM6 14v14M12 14v14M22 14v14M28 14v14M3 30h28"/></symbol>
+  <symbol id="plane" viewBox="0 0 34 34"><path d="M3 20l28-14-8 22-6-8-6 3z"/></symbol>
+</svg>
+ 
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><img src="images/feltom.jpg" alt="FELTOM – Federation of English Language Teaching Organisations Malta"></a>
+    <nav aria-label="Main menu">
+      <div class="dd"><a href="about.html">About <svg class="chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></a><div class="ddm plain"><a href="team-board.html">Our Team &amp; Board</a><a href="accreditation.html">Accreditation</a><a href="sponsors.html">Our Sponsors</a></div></div><a href="schools.html">Our Schools</a><a href="agents.html">Agents</a><a href="matc.html">MATC</a><a href="news.html">News &amp; Events</a><a href="contact.html">Contact</a><div class="dd"><a href="join.html">Join us <svg class="chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></a><div class="ddm"><p>JOIN US</p><a href="internships.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 17 5l15 7-15 7z"/><path d="M8 16v7c0 2 4 4 9 4s9-2 9-4v-7"/></svg><span>Internships</span></a><a href="volunteer.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="11" r="5"/><circle cx="7" cy="14" r="3.5"/><circle cx="27" cy="14" r="3.5"/><path d="M8 28c0-5 4-8 9-8s9 3 9 8z"/></svg><span>Volunteer with FELTOM</span></a><a href="careers.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="28" height="19" rx="2"/><path d="M12 10V6h10v4M3 18h28"/></svg><span>Careers</span></a><a href="sponsorships.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 30S3.5 21.5 3.5 12.2A7.2 7.2 0 0 1 17 8.6a7.2 7.2 0 0 1 13.5 3.6C30.5 21.5 17 30 17 30z"/></svg><span>Sponsorships</span></a><a href="partnerships.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="20" height="28" rx="1"/><path d="M12 9h3M19 9h3M12 15h3M19 15h3M12 21h3M19 21h3M14 31v-5h6v5"/></svg><span>Partnerships</span></a><a href="collaborations.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c-3-2-5-5-5-9a10 10 0 0 1 20 0c0 4-2 7-5 9v4H12z"/><path d="M13 30h8"/></svg><span>Collaborations</span></a></div></div>
+    </nav>
+    <a class="btn" href="membership.html">Become a member →</a>
+    <details class="menu"><summary>Menu</summary>
+      <div><a href="about.html">About</a><a class="sub" href="team-board.html">Our Team &amp; Board</a><a class="sub" href="accreditation.html">Accreditation</a><a class="sub" href="sponsors.html">Our Sponsors</a><a href="schools.html">Our Schools</a><a href="agents.html">Agents</a><a href="matc.html">MATC</a><a href="news.html">News &amp; Events</a><a href="contact.html">Contact</a><a href="join.html">Join us</a><a class="sub" href="internships.html">Internships</a><a class="sub" href="volunteer.html">Volunteer with FELTOM</a><a class="sub" href="careers.html">Careers</a><a class="sub" href="sponsorships.html">Sponsorships</a><a class="sub" href="partnerships.html">Partnerships</a><a class="sub" href="collaborations.html">Collaborations</a></div>
+    </details>
+  </div>
+</header>
+ 
+<main>
+<section class="hero hero2">
+  <div class="wrap">
+    <p class="eyebrow">English language education in Malta</p>
+    <h1>A higher standard<br>for global <em>learners.</em></h1>
+    <p class="lead">FELTOM represents accredited English language schools in Malta, supporting quality, collaboration and a positive learning experience.</p>
+    <div class="btns"><a class="btn" href="schools.html">Our schools →</a><a class="btn ghost" href="about.html">About FELTOM →</a></div>
+  </div>
+</section>
+ 
+<section class="wrap feats"><article><span class="mic big"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="20" height="28" rx="1"/><path d="M12 9h3M19 9h3M12 15h3M19 15h3M12 21h3M19 21h3M14 31v-5h6v5"/></svg></span><div><h3>Accredited schools</h3><p>A network of quality English language schools in Malta.</p></div></article><article><span class="mic big"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="13"/><path d="M4 17h26M17 4c-6 6-6 20 0 26M17 4c6 6 6 20 0 26"/></svg></span><div><h3>A trusted destination</h3><p>High-quality education in a safe and inspiring environment.</p></div></article><article><span class="mic big"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="11" r="5"/><circle cx="7" cy="14" r="3.5"/><circle cx="27" cy="14" r="3.5"/><path d="M8 28c0-5 4-8 9-8s9 3 9 8z"/></svg></span><div><h3>Supporting the ELT sector</h3><p>Collaboration, representation and industry development.</p></div></article></section>
+ 
+<section class="wrap aud">
+  <article><svg class="ico"><use href="#cap"/></svg><div><h3>For Schools</h3><p>Join a recognised network committed to excellence.</p><a class="link" href="membership.html">Learn about membership →</a></div></article>
+  <article><svg class="ico"><use href="#users"/></svg><div><h3>For Agents</h3><p>Work with accredited schools and trusted partners in Malta.</p><a class="link" href="matc.html">Discover the MATC →</a></div></article>
+  <article><svg class="ico"><use href="#hand"/></svg><div><h3>For Sponsors &amp; Partners</h3><p>Be part of an organisation that supports quality education and promotes Malta globally.</p><a class="link" href="join.html">Explore opportunities →</a></div></article>
+</section>
+ 
+<section class="matc">
+  <div class="wrap">
+    <img class="matc-img" src="images/feltom-broschuere.jpg" alt="Education agent working at a desk">
+    <div>
+      <p class="eyebrow">Our certification</p>
+      <h2>The Malta Agents Training Certificate <em>(MATC)</em></h2>
+      <p>A free online training programme for international education agents, developed with FELTOM's accredited schools and industry partners.</p>
+      <a class="btn" href="matc.html">Learn more about MATC →</a>
+    </div>
+    <ul class="ben">
+      <li><svg class="ico"><use href="#star"/></svg>Trusted content from accredited schools</li>
+      <li><svg class="ico"><use href="#book"/></svg>Learn at your own pace</li>
+      <li><svg class="ico"><use href="#lap"/></svg>Free for international education agents</li>
+      <li><svg class="ico"><use href="#bars"/></svg>Based on high teaching standards</li>
+      <li><svg class="ico"><use href="#users"/></svg>Strengthen your knowledge and support your students</li>
+    </ul>
+  </div>
+</section>
+ 
+<section class="why">
+  <div class="pic" style="background-image:url(images/church.jpg)" role="img" aria-label="Church in Malta"></div>
+  <div class="txt">
+    <p class="eyebrow">Why Malta</p>
+    <h2>A unique destination for global <em>education.</em></h2>
+    <p style="color:var(--mute)">A safe, welcoming island with a rich culture, excellent connectivity and a vibrant international community.</p>
+    <div class="icons">
+      <div><svg class="ico"><use href="#sun"/></svg>Year-round sunshine</div>
+      <div><svg class="ico"><use href="#wave"/></svg>Safe &amp; welcoming</div>
+      <div><svg class="ico"><use href="#hall"/></svg>Rich cultural heritage</div>
+      <div><svg class="ico"><use href="#plane"/></svg>Excellent connectivity</div>
+    </div>
+    <a class="btn" href="why-malta.html">Discover Malta →</a>
+  </div>
+</section>
+ 
+<section class="news">
+  <div class="wrap">
+    <div class="head"><h2>Latest News &amp; Events</h2><a class="link" href="news.html">View all news &amp; events →</a></div>
+    <div class="cards">
+      <a class="card" href="news.html#a8"><div class="im" style="background-image:url(images/flight.jpg)"></div><div><span class="pill">NEWS</span><time>October 2026</time><h3>FLIGHT: When Aviation English Crossed Borders</h3><span class="go">→</span></div></a>
+      <a class="card" href="news.html#a7"><div class="im" style="background-image:url(images/ec.jpg)"></div><div><span class="pill">NEWS</span><time>30 Sep 2026</time><h3>EC English Malta Closes: Our Students Come First</h3><span class="go">→</span></div></a>
+    </div>
+  </div>
+</section>
+ 
+<section class="cta" id="join">
+  <div class="pic" role="img" aria-label="Students in Valletta with a city map"></div>
+  <div class="txt">
+    <p class="eyebrow">Get involved with FELTOM</p>
+    <h2>A stronger community for a <em>brighter</em> future.</h2>
+    <p>Join our network of accredited schools, work with trusted partners or support our mission as a sponsor.</p>
+    <div class="btns"><a class="btn" href="membership.html">Become a member →</a><a class="btn ghost" href="join.html">Partner with us →</a></div>
+  </div>
+</section>
+</main>
+ 
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <a class="logo" href="index.html"><img src="images/feltom.jpg" alt="FELTOM – Federation of English Language Teaching Organisations Malta"></a>
+      <ul><li><a href="about.html">About FELTOM</a></li><li><a href="team-board.html">Our Team &amp; Board</a></li><li><a href="accreditation.html">Accreditation</a></li><li><a href="sponsors.html">Our Sponsors</a></li><li><a href="schools.html">Our Schools</a></li><li><a href="agents.html">For Agents</a></li><li><a href="matc.html">MATC</a></li><li><a href="news.html">News &amp; Events</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <div><h4>Contact</h4><ul><li><a href="mailto:info@feltom.com">info@feltom.com</a></li><li><a href="tel:+35621310927">+356 2131 0927</a></li><li>The Exchange Building, 64 Republic Street, Valletta, VLT 1117, Malta</li></ul></div>
+      <div><h4>Our Partners</h4><div class="parts"><span>Visit Malta</span><span>ELT Council</span><span>ICEF</span><span>GuardMe</span></div></div>
+    </div>
+    <div class="legal"><span>© 2026 FELTOM. All rights reserved.</span><span>Privacy Policy · Terms of Use</span></div>
+  </div>
+</footer>
+<script src="chatbot.js" defer></script>
+</body>
+</html>
+ 

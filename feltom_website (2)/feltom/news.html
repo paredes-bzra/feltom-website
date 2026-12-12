@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>News &amp; Events – FELTOM</title>
+<link rel="icon" type="image/png" href="images/icons/feltom-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chatbot.css">
+<style>
+/* News-Popup */
+body:has(dialog[open]){overflow:hidden}
+.nmodal{border:0;padding:0;border-radius:12px;width:min(760px,calc(100% - 32px));max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.nmodal::backdrop{background:rgba(17,17,20,.6)}
+.nm-x{position:absolute;right:14px;top:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#111;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nm-x:hover{background:#fff;color:var(--red)}
+.nm-scroll{max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain}
+.nm-img{height:240px;background:var(--bg2) center/cover no-repeat}
+.nm-in{padding:28px 36px 32px}
+.nm-meta{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.nm-meta time{font-size:.85rem;color:var(--mute)}
+.nmodal h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin:0 0 18px}
+.nm-body p{margin:0 0 14px}
+.nm-body h3{font-size:1.15rem;line-height:1.25;margin:24px 0 10px}
+.nm-body ul,.nm-body ol{margin:0 0 14px;padding-left:22px}
+.nm-body li{margin-bottom:8px}
+.nm-body a{color:var(--red);font-weight:600}
+.nm-facts{display:grid;gap:10px;background:var(--bg2);border-radius:8px;padding:18px 20px;margin:0 0 18px}
+.nm-facts>div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline}
+.nm-facts b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.nm-foot{margin-top:22px}
+@media (max-width:600px){.nm-img{height:180px}.nm-in{padding:22px 20px 26px}.nm-facts>div{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><img src="images/feltom.jpg" alt="FELTOM – Federation of English Language Teaching Organisations Malta"></a>
+    <nav aria-label="Main menu">
+      <div class="dd"><a href="about.html">About <svg class="chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></a><div class="ddm plain"><a href="team-board.html">Our Team &amp; Board</a><a href="accreditation.html">Accreditation</a><a href="sponsors.html">Our Sponsors</a></div></div><a href="schools.html">Our Schools</a><a href="agents.html">Agents</a><a href="matc.html">MATC</a><a href="news.html" aria-current="page">News &amp; Events</a><a href="contact.html">Contact</a><div class="dd"><a href="join.html">Join us <svg class="chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></a><div class="ddm"><p>JOIN US</p><a href="internships.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 17 5l15 7-15 7z"/><path d="M8 16v7c0 2 4 4 9 4s9-2 9-4v-7"/></svg><span>Internships</span></a><a href="volunteer.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="11" r="5"/><circle cx="7" cy="14" r="3.5"/><circle cx="27" cy="14" r="3.5"/><path d="M8 28c0-5 4-8 9-8s9 3 9 8z"/></svg><span>Volunteer with FELTOM</span></a><a href="careers.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="28" height="19" rx="2"/><path d="M12 10V6h10v4M3 18h28"/></svg><span>Careers</span></a><a href="sponsorships.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 30S3.5 21.5 3.5 12.2A7.2 7.2 0 0 1 17 8.6a7.2 7.2 0 0 1 13.5 3.6C30.5 21.5 17 30 17 30z"/></svg><span>Sponsorships</span></a><a href="partnerships.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="20" height="28" rx="1"/><path d="M12 9h3M19 9h3M12 15h3M19 15h3M12 21h3M19 21h3M14 31v-5h6v5"/></svg><span>Partnerships</span></a><a href="collaborations.html"><svg class="" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c-3-2-5-5-5-9a10 10 0 0 1 20 0c0 4-2 7-5 9v4H12z"/><path d="M13 30h8"/></svg><span>Collaborations</span></a></div></div>
+    </nav>
+    <a class="btn" href="membership.html">Become a member →</a>
+    <details class="menu"><summary>Menu</summary>
+      <div><a href="about.html">About</a><a class="sub" href="team-board.html">Our Team &amp; Board</a><a class="sub" href="accreditation.html">Accreditation</a><a class="sub" href="sponsors.html">Our Sponsors</a><a href="schools.html">Our Schools</a><a href="agents.html">Agents</a><a href="matc.html">MATC</a><a href="news.html" aria-current="page">News &amp; Events</a><a href="contact.html">Contact</a><a href="join.html">Join us</a><a class="sub" href="internships.html">Internships</a><a class="sub" href="volunteer.html">Volunteer with FELTOM</a><a class="sub" href="careers.html">Careers</a><a class="sub" href="sponsorships.html">Sponsorships</a><a class="sub" href="partnerships.html">Partnerships</a><a class="sub" href="collaborations.html">Collaborations</a></div>
+    </details>
+  </div>
+</header>
+ 
+<main>
+<section class="nhero">
+  <div class="ntxt"><p class="eyebrow">News &amp; Events</p><h1>Latest news &amp; <em>events.</em></h1><p class="lead">Updates from FELTOM and our member schools, plus the events where you can meet us.</p></div>
+  <div class="pic" role="img" aria-label="Valletta skyline"></div>
+</section>
+ 
+<section class="wrap newslist">
+  <div class="ntools">
+    <div class="filter" role="group" aria-label="Filter"><button class="on" data-f="all">All</button><button data-f="news">News</button><button data-f="event">Events</button></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="nq" placeholder="Search news or events..." aria-label="Search news or events"></label>
+  </div>
+  <div class="ngrid"><a class="ncard" href="#a8" data-a="a8" data-k="news"><span class="im" style="background-image:url(images/flight.jpg)"></span><span class="nb"><span class="pill">NEWS</span><time>October 2026</time><h3>FLIGHT: When Aviation English Crossed Borders</h3><span class="rm">Read more →</span></span></a><a class="ncard" href="#a7" data-a="a7" data-k="news"><span class="im" style="background-image:url(images/ec.jpg)"></span><span class="nb"><span class="pill">NEWS</span><time>30 Sep 2026</time><h3>EC English Malta Closes: Our Students Come First</h3><span class="rm">Read more →</span></span></a></div>
+  <p class="none" hidden>No results found.</p>
+  <aside class="subscribe">
+    <div><p class="eyebrow">Stay updated</p><h2>Get the latest news <em>and events.</em></h2><p>Subscribe to receive updates from FELTOM, our member schools and upcoming events.</p></div>
+    <form id="subForm"><input type="email" id="subMail" placeholder="Your email address" required autocomplete="email" aria-label="Your email address"><button class="btn" type="submit">Subscribe →</button></form>
+    <div class="art"><svg class="sk" viewBox="0 0 420 200" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 190h420M20 190v-40h40v40M60 160h50v30M110 190v-55h45v55M155 190v-45h35v45M250 190V90M244 190V96l6-14 6 14v94M280 190v-60h50v60M330 190v-80h40v80M370 190v-50h40v50"/><path d="M175 135v-25c0-22 14-36 30-36s30 14 30 36v25M205 74V56M199 62h12M185 135v-20M195 135v-26M215 135v-26M225 135v-20"/><path d="M60 130l30-22 28 10 30-10 20 20-28 34-22 10-14-10-34-8z" transform="translate(120 0) scale(.9)" opacity="0"/></svg></div>
+  </aside>
+</section>
+</main>
+ 
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <a class="logo" href="index.html"><i></i><span>feltom<small>Federation of English Language Teaching Organisations Malta</small></span></a>
+      <ul><li><a href="about.html">About FELTOM</a></li><li><a href="team-board.html">Our Team &amp; Board</a></li><li><a href="accreditation.html">Accreditation</a></li><li><a href="sponsors.html">Our Sponsors</a></li><li><a href="schools.html">Our Schools</a></li><li><a href="agents.html">For Agents</a></li><li><a href="matc.html">MATC</a></li><li><a href="news.html">News &amp; Events</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <div><h4>Contact</h4><ul><li><a href="mailto:info@feltom.com">info@feltom.com</a></li><li><a href="tel:+35621310927">+356 2131 0927</a></li><li>The Exchange Building, 64 Republic Street, Valletta, VLT 1117, Malta</li></ul></div>
+      <div><h4>Our Partners</h4><div class="parts"><span>Visit Malta</span><span>ELT Council</span><span>ICEF</span><span>GuardMe</span></div></div>
+    </div>
+    <div class="legal"><span>© 2026 FELTOM. All rights reserved.</span><span>Privacy Policy · Terms of Use</span></div>
+  </div>
+</footer>
+ 
+<dialog class="nmodal" id="nmodal" aria-labelledby="nm-title">
+  <button class="nm-x" type="button" aria-label="Close" onclick="this.closest('dialog').close()">&times;</button>
+  <div class="nm-scroll">
+    <div class="nm-img" aria-hidden="true"></div>
+    <div class="nm-in">
+      <div class="nm-meta"><span class="pill"></span><time></time></div>
+      <h2 id="nm-title"></h2>
+      <div class="nm-body" id="nm-body"></div>
+      <div class="nm-foot"><button class="btn ghost" type="button" onclick="this.closest('dialog').close()">Back to news &amp; events</button></div>
+    </div>
+  </div>
+</dialog>
+ 
+<!-- Beitragstexte -->
+<template id="a8">
+  <p><strong>Two countries, one shared goal: better Aviation English training for a safer, more connected Europe.</strong></p>
+  <p>In October 2026, the FLIGHT project brought Maltese and Bulgarian expertise together as seven Bulgarian colleagues visited Malta to explore Aviation English teaching in FELTOM member schools.</p>
+  <h3>Learning Across Borders</h3>
+  <p>Through school visits, classroom observations and exchanges with local educators, the delegation shared teaching methodologies and explored ways to improve Aviation English training.</p>
+  <p>FLIGHT brings together FELTOM, with its expertise in English language education, and the Bulgarian Air Force Academy (BAFA), with its aviation training experience.</p>
+  <h3>The Toolkit Is Getting Ready for Take-Off</h3>
+  <p>These exchanges are helping shape the Aviation English Teaching Toolkit, a collection of practical resources designed to support teachers and aviation trainers. The toolkit is currently in development and will be ready for take-off in the future.</p>
+  <p><strong>Clear communication. Safe skies.</strong></p>
+  <p><small>FLIGHT is co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the granting authority. Neither the European Union nor the granting authority can be held responsible for them.</small></p>
+</template>
+ 
+<template id="a7">
+  <p>On 14 September 2026, EC English Language Centre announced its closure after 35 years in operation, citing difficult financial conditions and a lack of additional investment. Founded in Malta in 1991, EC became an internationally recognised name in English language education, welcoming students from around the world and playing an important role in Malta’s ELT sector.</p>
+  <h3>How FELTOM Supported Students</h3>
+  <p>Following the closure, FELTOM coordinated a sector-wide response to help affected students continue their studies. Working with its member schools, FELTOM helped reallocate more than 300 students, with 13 schools joining the support effort.</p>
+  <p>Participating schools voluntarily offered up to four weeks of free General English tuition to eligible students who were already in Malta and actively attending classes when EC closed. FELTOM also coordinated support for students holding visas and worked closely with EC, the English Language Teaching Council and the relevant authorities.</p>
+  <p>This collective effort demonstrated the solidarity of Malta’s ELT sector and its commitment to supporting students during an unexpected and challenging situation.</p>
+  <p><strong>Our students come first.</strong></p>
+</template>
+ 
+<script>
+(function(){
+var dlg=document.getElementById("nmodal");
+if(!dlg||typeof dlg.showModal!=="function")return;
+var body=document.getElementById("nm-body");
+function openCard(card,push){
+  var t=document.getElementById(card.dataset.a);
+  if(!t)return;
+  dlg.querySelector(".nm-img").style.backgroundImage=card.querySelector(".im").style.backgroundImage;
+  dlg.querySelector(".pill").textContent=card.querySelector(".pill").textContent;
+  dlg.querySelector("time").textContent=card.querySelector("time").textContent;
+  dlg.querySelector("h2").textContent=card.querySelector("h3").textContent;
+  body.innerHTML="";
+  body.appendChild(t.content.cloneNode(true));
+  dlg.querySelector(".nm-scroll").scrollTop=0;
+  if(!dlg.open)dlg.showModal();
+  if(push)history.replaceState(null,"","#"+card.dataset.a);
+}
+document.querySelectorAll(".ncard").forEach(function(c){
+  c.addEventListener("click",function(e){e.preventDefault();openCard(c,true)});
+});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",function(){history.replaceState(null,"",location.pathname+location.search)});
+var h=location.hash.slice(1);
+if(h){var c0=document.querySelector('.ncard[data-a="'+h+'"]');if(c0)openCard(c0,false)}
+})();
+</script>
+ 
+<script>
+(function(){
+var f="all",q="";
+function run(){var n=0;document.querySelectorAll(".ncard").forEach(function(c){var ok=(f=="all"||c.dataset.k==f)&&(c.querySelector("h3").textContent+" "+c.querySelector("time").textContent).toLowerCase().indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)n++});document.querySelector(".none").hidden=n>0}
+document.querySelectorAll(".filter button").forEach(function(b){b.onclick=function(){f=b.dataset.f;document.querySelectorAll(".filter button").forEach(function(x){x.classList.toggle("on",x===b)});run()}});
+document.getElementById("nq").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();run()});
+document.getElementById("subForm").addEventListener("submit",function(e){e.preventDefault();var m=document.getElementById("subMail").value.trim();window.location.href="mailto:info@feltom.com?subject="+encodeURIComponent("Newsletter subscription")+"&body="+encodeURIComponent("Please add this address to the FELTOM newsletter: "+m)});
+})();
+document.querySelectorAll('form input').forEach(function(el){el.addEventListener('invalid',function(){el.setCustomValidity('');if(el.validity.valueMissing)el.setCustomValidity('Please fill out this field.');else if(el.validity.typeMismatch)el.setCustomValidity('Please enter a valid email address.')});el.addEventListener('input',function(){el.setCustomValidity('')})});
+</script>
+<script src="chatbot.js" defer></script>
+</body>
+</html>
+ 

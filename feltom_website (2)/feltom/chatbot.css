@@ -1,0 +1,360 @@
+#fc-root {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+    font-family: Inter, system-ui, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+#fc-root * {
+    box-sizing: border-box;
+}
+
+#fc-launch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 20px 0 16px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--red, #e30613);
+    color: #fff;
+    font:
+        600 0.9rem Inter,
+        system-ui,
+        sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    transition:
+        transform 0.15s,
+        background 0.15s;
+}
+
+#fc-launch:hover {
+    background: var(--red-d, #b8050f);
+    transform: translateY(-2px);
+}
+
+#fc-launch svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#fc-root.open #fc-launch {
+    display: none;
+}
+
+#fc-win {
+    display: none;
+    flex-direction: column;
+    width: 380px;
+    max-width: calc(100vw - 24px);
+    height: 560px;
+    max-height: calc(100vh - 40px);
+    background: var(--bg, #fff);
+    color: var(--ink, #111);
+    border: 1px solid var(--line, #e2e2e4);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.28);
+}
+
+#fc-root.open #fc-win {
+    display: flex;
+    animation: fc-in 0.18s ease-out;
+}
+
+@keyframes fc-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+#fc-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--red, #e30613);
+    color: #fff;
+}
+
+#fc-head .fc-av {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    flex: none;
+    overflow: hidden;
+}
+
+#fc-head .fc-av img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+#fc-head strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+#fc-head small {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.9;
+}
+
+#fc-head button {
+    margin-left: auto;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    display: grid;
+}
+
+#fc-head button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+#fc-head button svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+}
+
+#fc-msgs {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--bg2, #f4f4f5);
+    scroll-behavior: smooth;
+}
+
+.fc-m {
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 12px;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.fc-m a {
+    color: var(--red, #e30613);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.fc-m.bot {
+    align-self: flex-start;
+    background: var(--card, #fff);
+    border: 1px solid var(--line, #e2e2e4);
+    border-bottom-left-radius: 3px;
+}
+
+.fc-m.user {
+    align-self: flex-end;
+    background: var(--red, #e30613);
+    color: #fff;
+    border-bottom-right-radius: 3px;
+}
+
+.fc-m.user a {
+    color: #fff;
+}
+
+.fc-m.err {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px dashed var(--red, #e30613);
+    color: var(--mute, #555);
+    font-size: 0.85rem;
+}
+
+.fc-typing {
+    display: flex;
+    gap: 4px;
+    padding: 13px 14px;
+}
+
+.fc-typing i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mute, #888);
+    animation: fc-b 1.1s infinite ease-in-out;
+}
+
+.fc-typing i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.fc-typing i:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes fc-b {
+    0%,
+    80%,
+    100% {
+        opacity: 0.25;
+        transform: translateY(0);
+    }
+    40% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+#fc-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-self: flex-start;
+    max-width: 100%;
+}
+
+#fc-chips button {
+    font:
+        500 0.8rem Inter,
+        system-ui,
+        sans-serif;
+    padding: 7px 12px;
+    border-radius: 16px;
+    border: 1.5px solid var(--red, #e30613);
+    background: var(--card, #fff);
+    color: var(--red, #e30613);
+    cursor: pointer;
+    transition:
+        background 0.12s,
+        color 0.12s;
+}
+
+#fc-chips button:hover {
+    background: var(--red, #e30613);
+    color: #fff;
+}
+
+#fc-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--line, #e2e2e4);
+    background: var(--bg, #fff);
+}
+
+#fc-in {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    max-height: 96px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line, #e2e2e4);
+    border-radius: 6px;
+    background: var(--bg, #fff);
+    color: var(--ink, #111);
+    font: inherit;
+}
+
+#fc-in:focus {
+    outline: none;
+    border-color: var(--red, #e30613);
+}
+
+#fc-send {
+    flex: none;
+    width: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--red, #e30613);
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+#fc-send:hover {
+    background: var(--red-d, #b8050f);
+}
+
+#fc-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#fc-send svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#fc-note {
+    padding: 0 12px 10px;
+    font-size: 0.68rem;
+    color: var(--mute, #555);
+    background: var(--bg, #fff);
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    #fc-root {
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    #fc-root.open {
+        right: 0;
+        bottom: 0;
+        left: 0;
+        top: 0;
+    }
+    #fc-win {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border: 0;
+        border-radius: 0;
+    }
+    #fc-in {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #fc-root.open #fc-win {
+        animation: none;
+    }
+    .fc-typing i {
+        animation: none;
+        opacity: 0.6;
+    }
+}
