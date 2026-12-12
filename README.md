@@ -2,7 +2,7 @@
 
 Website-Projekt für eine Organisation von Englischschulen in Malta (Demo-Projekt).
 
-Live-Seite: DEIN-NETLIFY-LINK
+Live-Seite: https://feltom-website-demo.netlify.app
 
 ## Technik
 - HTML und CSS (responsive, mit Dark Mode)
